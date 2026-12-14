@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黑马资源网_黑马资源网官网_优质学习资源分享平台</title>
+<meta name="description" content="黑马资源网是专注优质学习与设计资源分享的平台，提供丰富素材、教程与干货，助力高效成长，每日更新精选内容，值得收藏。">
+<meta name="keywords" content="黑马资源网,黑马资源网官网,优质学习资源,资源分享平台">
+<meta name="author" content="黑马资源网">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.heimazy.com/">
+<meta property="og:title" content="黑马资源网_黑马资源网官网_优质学习资源分享平台">
+<meta property="og:description" content="黑马资源网是专注优质学习与设计资源分享的平台，提供丰富素材、教程与干货，助力高效成长。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.heimazy.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "黑马资源网",
+  "url": "https://www.heimazy.com/",
+  "description": "黑马资源网是专注优质学习与设计资源分享的平台，提供丰富素材、教程与干货。",
+  "sameAs": ["https://www.heimazy.com/about"],
+  "foundingDate": "2019-05-01"
+}
+</script>
+<style>
+:root{
+  --primary:#2b3a67;
+  --primary-2:#3f5c9e;
+  --accent:#e8963a;
+  --accent-2:#f2b95e;
+  --bg:#f5f7fb;
+  --surface:#ffffff;
+  --ink:#1e2331;
+  --muted:#5a6273;
+  --line:#e2e7f0;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(28,40,73,.09);
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.container{width:min(100% - 2.4rem,var(--max));margin-inline:auto}
+h1,h2,h3{line-height:1.3;font-weight:800}
+h1{font-size:clamp(1.7rem,4vw,2.7rem)}
+h2{font-size:clamp(1.35rem,2.6vw,2rem)}
+h3{font-size:clamp(1.05rem,1.9vw,1.25rem)}
+p{color:var(--muted)}
+.section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+.section-head{max-width:760px;margin:0 auto clamp(1.6rem,3vw,2.6rem);text-align:center}
+.section-head .kicker{display:inline-block;font-size:.8rem;letter-spacing:.18em;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:.7rem}
+.section-head p{margin-top:.8rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.5rem;border-radius:999px;font-weight:700;font-size:.94rem;
+  border:1px solid transparent;cursor:pointer;transition:.25s;font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#241a09}
+.btn-primary:hover{background:var(--accent-2);transform:translateY(-2px)}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-line{background:var(--surface);border-color:var(--line);color:var(--primary)}
+.btn-line:hover{border-color:var(--primary-2);color:var(--primary-2)}
+:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px;border-radius:6px}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:900;font-size:1.22rem;color:var(--primary);letter-spacing:.02em}
+.logo .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--accent),var(--primary-2))}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{font-size:.94rem;font-weight:600;color:var(--muted);position:relative;padding:.3rem 0;transition:.2s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--accent);transition:.25s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--primary)}
+.nav-links a:hover::after,.nav-links a:focus-visible::after{width:100%}
+.nav-cta{display:flex;gap:.6rem;align-items:center}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:10px;cursor:pointer;padding:11px}
+.menu-btn span{display:block;height:2px;background:var(--primary);margin:4px 0;border-radius:2px;transition:.25s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+@media(max-width:920px){
+  .nav-links{
+    position:absolute;top:68px;left:0;right:0;background:var(--surface);
+    flex-direction:column;gap:0;align-items:stretch;padding:.6rem 1.2rem 1.2rem;
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.85rem .2rem;border-bottom:1px solid var(--line);width:100%}
+  .nav-links a::after{display:none}
+  .menu-btn{display:block}
+  .nav-cta .btn{display:none}
+}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(circle at 82% 18%,rgba(232,150,58,.34),transparent 46%),
+    radial-gradient(circle at 14% 82%,rgba(63,92,158,.55),transparent 50%),
+    linear-gradient(135deg,#1d2845 0%,#2b3a67 52%,#3f5c9e 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);
+  background-size:26px 26px;pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.6rem,4vw,3.4rem);align-items:center;padding:clamp(3rem,7vw,5.4rem) 0}
+.hero h1{color:#fff;margin-bottom:1rem}
+.hero h1 em{font-style:normal;color:var(--accent-2)}
+.hero p{color:rgba(255,255,255,.82);max-width:34rem;font-size:1.03rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.hero-stats{display:flex;gap:clamp(1rem,3vw,2.6rem);margin-top:2.4rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:clamp(1.35rem,2.6vw,1.85rem);color:#fff}
+.hero-stats div span{font-size:.82rem;color:rgba(255,255,255,.66)}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--radius);padding:1.3rem;backdrop-filter:blur(6px);
+}
+.hero-card h3{color:#fff;font-size:1.02rem;margin-bottom:.9rem}
+.hero-card li{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px dashed rgba(255,255,255,.18);font-size:.9rem;color:rgba(255,255,255,.85)}
+.hero-card li:last-child{border-bottom:0}
+.hero-card .tick{color:var(--accent-2);font-weight:900}
+@media(max-width:860px){.hero-inner{grid-template-columns:1fr}}
+
+/* About / intro */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3rem);align-items:center}
+.about-media{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative}
+.about-media img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+.about-media:hover img{transform:scale(1.04)}
+.about-text h2{margin-bottom:1rem;color:var(--primary)}
+.about-text p+p{margin-top:.9rem}
+.pill-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem}
+.pill{background:#eef2fa;color:var(--primary-2);font-size:.82rem;font-weight:700;padding:.36rem .85rem;border-radius:999px;border:1px solid #dfe6f5}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr}}
+
+/* Resources cards */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-bottom:2rem}
+.chip{
+  padding:.5rem 1.1rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  font-size:.87rem;font-weight:600;color:var(--muted);cursor:pointer;transition:.22s;font-family:inherit;
+}
+.chip:hover{border-color:var(--primary-2);color:var(--primary-2)}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.4rem}
+.card{
+  background:var(--surface);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  display:flex;flex-direction:column;transition:transform .28s,box-shadow .28s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card-img{position:relative;overflow:hidden}
+.card-img img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.card:hover .card-img img{transform:scale(1.06)}
+.card-tag{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(30,35,49,.82);color:#fff;
+  font-size:.72rem;font-weight:700;padding:.24rem .68rem;border-radius:999px;backdrop-filter:blur(4px);
+}
+.card-body{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1.05rem;margin-bottom:.5rem;color:var(--ink)}
+.card-body p{font-size:.88rem;flex:1}
+.card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;font-size:.8rem;color:var(--muted)}
+.like-btn{
+  border:1px solid var(--line);background:var(--surface);border-radius:999px;
+  padding:.28rem .78rem;font-size:.8rem;font-weight:700;color:var(--muted);
+  cursor:pointer;transition:.2s;display:inline-flex;gap:.3rem;align-items:center;font-family:inherit;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.liked{background:#fff3e2;border-color:var(--accent);color:#c1751f}
+.empty-msg{grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--muted);font-size:.95rem}
+
+/* Features */
+.feature-band{background:linear-gradient(180deg,#eef2fa 0%,var(--bg) 100%)}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem}
+.feature{
+  background:var(--surface);border-radius:var(--radius);padding:1.6rem 1.4rem;
+  border:1px solid var(--line);transition:.28s;position:relative;overflow:hidden;
+}
+.feature::before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:4px;background:linear-gradient(90deg,var(--accent),var(--primary-2));transform:scaleX(0);transform-origin:left;transition:.3s}
+.feature:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.feature:hover::before{transform:scaleX(1)}
+.feature .ic{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  background:#eef2fa;color:var(--primary-2);font-weight:900;font-size:1.2rem;margin-bottom:1rem;
+}
+.feature h3{margin-bottom:.55rem;color:var(--primary)}
+.feature p{font-size:.9rem}
+
+/* Guide / articles */
+.guide-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:1.6rem}
+.guide-main{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.3rem,3vw,2.2rem)}
+.guide-main h3{color:var(--primary);margin-bottom:.7rem}
+.guide-main p+p{margin-top:.8rem}
+.accordion{margin-top:1.4rem;border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-trigger{
+  width:100%;background:none;border:0;text-align:left;padding:1rem .2rem;
+  font-size:.97rem;font-weight:700;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;
+}
+.acc-trigger:hover{color:var(--primary-2)}
+.acc-trigger .arrow{transition:transform .25s;color:var(--accent);font-size:1.1rem;flex-shrink:0}
+.acc-trigger[aria-expanded="true"] .arrow{transform:rotate(180deg)}
+.acc-panel{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.acc-panel p{font-size:.9rem;padding:0 .2rem 1rem}
+.guide-side{display:flex;flex-direction:column;gap:1rem}
+.side-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+.side-box h3{font-size:1.02rem;color:var(--primary);margin-bottom:.9rem}
+.side-box li{padding:.6rem 0;border-bottom:1px dashed var(--line);font-size:.88rem;color:var(--muted)}
+.side-box li:last-child{border-bottom:0;padding-bottom:0}
+.side-box li strong{color:var(--ink)}
+.side-note{background:linear-gradient(135deg,#2b3a67,#3f5c9e);color:#fff;border:0}
+.side-note h3{color:#fff}
+.side-note p{color:rgba(255,255,255,.8);font-size:.88rem;margin-bottom:1rem}
+@media(max-width:860px){.guide-grid{grid-template-columns:1fr}}
+
+/* Testimonials */
+.tst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.3rem}
+.tst{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;display:flex;flex-direction:column}
+.tst .quote{font-size:.92rem;color:var(--muted);flex:1}
+.tst-person{display:flex;align-items:center;gap:.8rem;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.tst-person strong{display:block;font-size:.9rem;color:var(--ink)}
+.tst-person span{font-size:.78rem;color:var(--muted)}
+.stars{color:var(--accent);font-size:.85rem;letter-spacing:.1em;margin-bottom:.6rem}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(120deg,#1d2845,#2b3a67 60%,#3f5c9e);color:#fff;
+  border-radius:var(--radius);padding:clamp(2rem,5vw,3.4rem);text-align:center;position:relative;overflow:hidden;
+}
+.cta-band::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(232,150,58,.22);filter:blur(70px);top:-120px;right:-80px}
+.cta-band h2{color:#fff;position:relative}
+.cta-band p{color:rgba(255,255,255,.8);max-width:36rem;margin:.9rem auto 1.7rem;position:relative}
+.cta-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;position:relative}
+.cta-actions .btn-line{background:#fff}
+
+/* Footer */
+footer{background:#171d2e;color:rgba(255,255,255,.72);padding:clamp(2.4rem,5vw,3.6rem) 0 1.6rem;margin-top:clamp(2rem,5vw,4rem)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem}
+.foot-grid h3{color:#fff;font-size:.95rem;margin-bottom:1rem;font-weight:700}
+.foot-grid p{color:rgba(255,255,255,.58);font-size:.87rem}
+.foot-grid li{padding:.32rem 0;font-size:.87rem}
+.foot-grid a:hover{color:var(--accent-2)}
+.foot-logo{display:flex;align-items:center;gap:.5rem;font-weight:900;font-size:1.15rem;color:#fff;margin-bottom:.9rem}
+.foot-logo .dot{width:11px;height:11px;border-radius:4px;background:linear-gradient(135deg,var(--accent),var(--primary-2))}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.3rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:rgba(255,255,255,.48)}
+@media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
+
+/* Back to top */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--primary);color:#fff;font-size:1.15rem;cursor:pointer;
+  display:grid;place-items:center;box-shadow:var(--shadow);opacity:0;visibility:hidden;
+  transition:.3s;z-index:60;font-family:inherit;
+}
+#toTop.show{opacity:1;visibility:visible}
+#toTop:hover{background:var(--primary-2);transform:translateY(-3px)}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:#1e2331;color:#fff;padding:.8rem 1.5rem;border-radius:999px;font-size:.88rem;
+  opacity:0;visibility:hidden;transition:.3s;z-index:80;box-shadow:var(--shadow);white-space:nowrap;
+}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#top" aria-label="黑马资源网首页"><span class="dot"></span>黑马资源网</a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#about">关于我们</a>
+      <a href="#resources">资源精选</a>
+      <a href="#features">平台优势</a>
+      <a href="#guide">使用指南</a>
+      <a href="#voices">用户口碑</a>
+      <a href="#contact">联系合作</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="#resources">立即探索</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="打开菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div>
+        <h1 id="hero-title">黑马资源网 · 让每一份<em>优质资源</em>都被看见</h1>
+        <p>黑马资源网是一个面向学习与创作者的资源分享平台。我们聚合设计素材、效率工具、实用教程与创作干货，用清晰的分类与真实的体验反馈，帮你在信息洪流中快速找到真正有用的内容。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#resources">浏览精选资源</a>
+          <a class="btn btn-ghost" href="#about">了解平台故事</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12,800+</strong><span>累计收录资源</span></div>
+          <div><strong>96%</strong><span>用户满意度</span></div>
+          <div><strong>每日更新</strong><span>持续精选内容</span></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="本周资源速览">
+        <h3>本周资源速览</h3>
+        <ul>
+          <li><span class="tick">✦</span>新版设计素材合集已上线，覆盖多类场景</li>
+          <li><span class="tick">✦</span>效率工具清单更新，附详细使用心得</li>
+          <li><span class="tick">✦</span>新手入门教程专题，循序渐进易上手</li>
+          <li><span class="tick">✦</span>创作者投稿通道开放，欢迎分享干货</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container about-grid">
+      <div class="about-media">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=70" alt="黑马资源网团队在明亮办公空间协作整理学习资源" loading="lazy" width="900" height="675">
+      </div>
+      <div class="about-text">
+        <h2 id="about-title">关于黑马资源网</h2>
+        <p>黑马资源网成立于 2019 年，起初只是几位热爱分享的设计与学习爱好者自发整理的资源清单。随着内容不断沉淀，我们逐渐把它做成一个面向大众的优质资源分享平台，希望让寻找靠谱素材与知识这件事变得更简单。</p>
+        <p>我们坚持「精选而非堆量」的原则：每一份收录的资源都会经过人工体验与基础筛选，并附带清晰的使用说明与适用场景，帮助不同阶段的用户都能找到合适的入口。</p>
+        <p>在内容组织上，黑马资源网按照学习、设计、效率、创作等方向建立分类体系，让用户不必在庞杂信息中反复试错。我们相信，真正有价值的资源分享，应该既有广度，也有值得信赖的质量底线。</p>
+        <div class="pill-list">
+          <span class="pill">人工筛选</span>
+          <span class="pill">持续更新</span>
+          <span class="pill">分类清晰</span>
+          <span class="pill">实用优先</span>
+          <span class="pill">创作者友好</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section class="section feature-band" id="resources" aria-labelledby="res-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Curated Resources</span>
+        <h2 id="res-title">黑马资源网精选资源</h2>
+        <p>按方向浏览我们近期整理的资源专题，点击标签即可筛选用途，找到与你当前需求更贴近的内容。</p>
+      </div>
+      <div class="filter-bar" id="filterBar" role="group" aria-label="资源标签筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="design">设计素材</button>
+        <button class="chip" data-filter="learn">学习教程</button>
+        <button class="chip" data-filter="tool">效率工具</button>
+        <button class="chip" data-filter="create">创作干货</button>
+      </div>
+      <div class="card-grid" id="cardGrid">
+        <article class="card" data-cat="design">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=700&q=70" alt="黑马资源网设计素材专题中的界面配色与版式示例" loading="lazy" width="700" height="438">
+            <span class="card-tag">设计素材</span>
+          </div>
+          <div class="card-body">
+            <h3>界面配色灵感合集</h3>
+            <p>从品牌感、可读性与视觉层次出发，整理适合不同项目类型的配色思路与落地建议。</p>
+            <div class="card-meta">
+              <span>更新于 2026/11</span>
+              <button class="like-btn" data-like aria-label="点赞界面配色灵感合集"><span>♥</span><em>128</em></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="learn">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=700&q=70" alt="黑马资源网学习教程专题中的书籍与笔记学习场景" loading="lazy" width="700" height="438">
+            <span class="card-tag">学习教程</span>
+          </div>
+          <div class="card-body">
+            <h3>新手系统学习路线</h3>
+            <p>针对零基础用户的循序渐进学习路径，拆解每个阶段的目标与常见误区，减少无效摸索。</p>
+            <div class="card-meta">
+              <span>更新于 2026/11</span>
+              <button class="like-btn" data-like aria-label="点赞新手系统学习路线"><span>♥</span><em>216</em></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="tool">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=70" alt="黑马资源网效率工具专题中的电脑工作台界面" loading="lazy" width="700" height="438">
+            <span class="card-tag">效率工具</span>
+          </div>
+          <div class="card-body">
+            <h3>高频效率工具清单</h3>
+            <p>整理日常学习与工作中真正耐用的工具组合，附使用场景说明与替代方案对比。</p>
+            <div class="card-meta">
+              <span>更新于 2026/10</span>
+              <button class="like-btn" data-like aria-label="点赞高频效率工具清单"><span>♥</span><em>174</em></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="create">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=70" alt="黑马资源网创作干货专题中的写作与内容策划桌面" loading="lazy" width="700" height="438">
+            <span class="card-tag">创作干货</span>
+          </div>
+          <div class="card-body">
+            <h3>内容创作选题方法</h3>
+            <p>从用户需求出发拆解选题逻辑，提供可复用的内容规划框架与持续输出的小技巧。</p>
+            <div class="card-meta">
+              <span>更新于 2026/10</span>
+              <button class="like-btn" data-like aria-label="点赞内容创作选题方法"><span>♥</span><em>143</em></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="design">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=700&q=70" alt="黑马资源网设计素材专题中的图标与视觉组件展示" loading="lazy" width="700" height="438">
+            <span class="card-tag">设计素材</span>
+          </div>
+          <div class="card-body">
+            <h3>图标与组件素材说明</h3>
+            <p>梳理常用图标风格与组件整理规范，让素材在项目中的复用更高效、更统一。</p>
+            <div class="card-meta">
+              <span>更新于 2026/09</span>
+              <button class="like-btn" data-like aria-label="点赞图标与组件素材说明"><span>♥</span><em>97</em></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="learn">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=70" alt="黑马资源网学习教程专题中的课堂学习与知识整理" loading="lazy" width="700" height="438">
+            <span class="card-tag">学习教程</span>
+          </div>
+          <div class="card-body">
+            <h3>知识整理与复盘方法</h3>
+            <p>分享一套轻量的知识整理流程，帮助你把学到的东西沉淀成可以反复调用的笔记体系。</p>
+            <div class="card-meta">
+              <span>更新于 2026/09</span>
+              <button class="like-btn" data-like aria-label="点赞知识整理与复盘方法"><span>♥</span><em>188</em></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features" aria-labelledby="feat-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Why Us</span>
+        <h2 id="feat-title">黑马资源网为何值得收藏</h2>
+        <p>资源分享平台很多，但真正好用的平台需要经得起时间与需求的双重检验。我们围绕筛选、更新、体验三个方面持续打磨。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="ic">筛</div>
+          <h3>人工筛选把关</h3>
+          <p>每份资源都会经过基础体验与内容核对，减少无效链接与低质内容，帮助你更快做出判断，把时间留给真正重要的学习与创作。</p>
+        </div>
+        <div class="feature">
+          <div class="ic">更</div>
+          <h3>持续稳定更新</h3>
+          <p>专题内容保持规律更新节奏，并针对过期信息及时修正标注，让收藏在列表里的资源不会因为时间推移而失去参考价值。</p>
+        </div>
+        <div class="feature">
+          <div class="ic">用</div>
+          <h3>贴近使用场景</h3>
+          <p>我们尽量在每条资源旁写清适用人群与使用方式，让不同基础的用户都能判断是否契合自己的需求，避免盲目下载与试错。</p>
+        </div>
+        <div class="feature">
+          <div class="ic">创</div>
+          <h3>欢迎创作者投稿</h3>
+          <p>黑马资源网鼓励原创与真实分享。创作者可以提交自己的教程或素材说明，经审核后进入专题，让优质内容被更多人看到。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section class="section feature-band" id="guide" aria-labelledby="guide-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Guide</span>
+        <h2 id="guide-title">使用指南与常见问题</h2>
+        <p>第一次来到黑马资源网？下面这些说明可以帮助你更快找到需要的资源，也解答了常见疑问。</p>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-main">
+          <h3>从浏览到使用，三步找到合适资源</h3>
+          <p>第一步，先通过导航或标签筛选锁定方向，例如设计素材或学习教程；第二步，阅读资源说明中的适用场景与更新日期，判断是否符合当前阶段；第三步，结合自身需求记录或收藏，便于后续集中回看与整理。</p>
+          <p>我们也建议你把黑马资源网当作一个长期维护的索引，而不是一次性下载站。资源的价值往往在于被反复使用和持续对照，定期回访专题可以获得更完整的收获。</p>
+          <div class="accordion" id="accordion">
+            <div class="acc-item">
+              <button class="acc-trigger" aria-expanded="false">黑马资源网的资源都是免费的吗？<span class="arrow">▾</span></button>
+              <div class="acc-panel"><p>黑马资源网以免费内容为主，部分专题会标注需要额外条件的资源，并在说明中明确写出，方便你在使用前做出判断。</p></div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-trigger" aria-expanded="false">资源更新频率是怎样的？<span class="arrow">▾</span></button>
+              <div class="acc-panel"><p>主要专题保持每周整理与月度汇总的节奏，遇到工具或素材信息变更时会及时修正，并在列表中标注更新时间。</p></div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-trigger" aria-expanded="false">可以投稿自己的内容吗？<span class="arrow">▾</span></button>
+              <div class="acc-panel"><p>欢迎投稿。你可以通过页脚的投稿入口提交内容简介与链接，审核通过后会进入合适的专题，并保留原作者的署名信息。</p></div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-trigger" aria-expanded="false">如何快速找到需要的资源？<span class="arrow">▾</span></button>
+              <div class="acc-panel"><p>建议优先使用标签筛选功能，结合资源的标题与说明判断方向，再查看更新时间确认内容是否仍然有效。</p></div>
+            </div>
+          </div>
+        </div>
+        <aside class="guide-side">
+          <div class="side-box">
+            <h3>热门专题入口</h3>
+            <ul>
+              <li><strong>设计素材</strong> · 配色、图标与组件整理</li>
+              <li><strong>学习教程</strong> · 路线规划与知识复盘</li>
+              <li><strong>效率工具</strong> · 高频工具组合推荐</li>
+              <li><strong>创作干货</strong> · 选题方法与输出技巧</li>
+            </ul>
+          </div>
+          <div class="side-box side-note">
+            <h3>投稿入口</h3>
+            <p>如果你有值得分享的优质资源或原创教程，欢迎提交给黑马资源网。审核团队会在一周内给出反馈。</p>
+            <button class="btn btn-primary" id="submitBtn">我要投稿</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" id="voices" aria-labelledby="voices-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Voices</span>
+        <h2 id="voices-title">来自用户的真实声音</h2>
+        <p>他们来自不同领域，但都因为黑马资源网找到了更清晰的方向。</p>
+      </div>
+      <div class="tst-grid">
+        <div class="tst">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p class="quote">“以前找素材要翻好几个网站，现在在黑马资源网按标签就能筛出方向，说明文字也写得很清楚，省下不少时间。”</p>
+          <div class="tst-person">
+            <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=70" alt="黑马资源网用户小林的头像" loading="lazy" width="120" height="120">
+            <div><strong>小林</strong><span>视觉设计学习者</span></div>
+          </div>
+        </div>
+        <div class="tst">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p class="quote">“学习路线那篇帮我理清了很多误区，不再东一榔头西一棒槌。更新日期写得很清楚，用起来比较安心。”</p>
+          <div class="tst-person">
+            <img class="avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=70" alt="黑马资源网用户阿哲的头像" loading="lazy" width="120" height="120">
+            <div><strong>阿哲</strong><span>转行充电中的上班族</span></div>
+          </div>
+        </div>
+        <div class="tst">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <p class="quote">“效率工具清单里的场景说明很实用，不是简单罗列名字。作为创作者，我也投过一次稿，反馈挺快。”</p>
+          <div class="tst-person">
+            <img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=70" alt="黑马资源网用户周周的头像" loading="lazy" width="120" height="120">
+            <div><strong>周周</strong><span>自由内容创作者</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" id="contact" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-band">
+        <h2 id="cta-title">把黑马资源网加入你的收藏夹</h2>
+        <p>优质资源不该被埋没。无论你是正在学习、准备转行，还是持续创作的实践者，这里都有一份属于你的资源索引。立即收藏，下次需要时不再到处翻找。</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary" id="copyBtn">复制本站链接</button>
+          <a class="btn btn-ghost" href="#resources">回到资源精选</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer aria-label="页脚">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><span class="dot"></span>黑马资源网</div>
+        <p>黑马资源网是专注优质学习与设计资源分享的平台，坚持人工筛选与场景化说明，帮助每一位用户更高效地找到真正有用的内容。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#resources">资源精选</a></li>
+          <li><a href="#features">平台优势</a></li>
+          <li><a href="#guide">使用指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>资源方向</h3>
+        <ul>
+          <li><a href="#resources">设计素材</a></li>
+          <li><a href="#resources">学习教程</a></li>
+          <li><a href="#resources">效率工具</a></li>
+          <li><a href="#resources">创作干货</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li>合作邮箱：hello@heimazy.com</li>
+          <li>投稿通道：见使用指南</li>
+          <li>内容纠错：欢迎反馈</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 黑马资源网 · 保留所有权利</span>
+      <span>精选资源，长期更新，欢迎收藏与分享</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var navLinks=document.getElementById('navLinks');
+  var menuBtn=document.getElementById('menuBtn');
+  menuBtn.addEventListener('click',function(){
+    var open=navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  navLinks.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}
+  });
+
+  function showToast(msg){
+    var t=document.getElementById('toast');
+    t.textContent=msg;t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer=setTimeout(function(){t.classList.remove('show');},2200);
+  }
+
+  var filterBar=document.getElementById('filterBar');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var grid=document.getElementById('cardGrid');
+  filterBar.addEventListener('click',function(e){
+    var btn=e.target.closest('.chip');
+    if(!btn)return;
+    filterBar.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active');});
+    btn.classList.add('active');
+    var f=btn.getAttribute('data-filter');
+    var visible=0;
+    cards.forEach(function(card){
+      var show=f==='all'||card.getAttribute('data-cat')===f;
+      card.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    var empty=document.getElementById('emptyMsg');
+    if(visible===0){
+      if(!empty){
+        empty=document.createElement('p');
+        empty.id='emptyMsg';empty.className='empty-msg';
+        empty.textContent='该标签下暂无资源，试试其他方向吧。';
+        grid.appendChild(empty);
+      }
+    }else if(empty){empty.remove();}
+  });
+
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var em=btn.querySelector('em');
+      var n=parseInt(em.textContent,10)||0;
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');em.textContent=n-1;
+      }else{
+        btn.classList.add('liked');em.textContent=n+1;
+        showToast('已点赞，感谢你的认可');
+      }
+    });
+  });
+
+  var acc=document.getElementById('accordion');
+  acc.addEventListener('click',function(e){
+    var trigger=e.target.closest('.acc-trigger');
+    if(!trigger)return;
+    var panel=trigger.nextElementSibling;
+    var expanded=trigger.getAttribute('aria-expanded')==='true';
+    acc.querySelectorAll('.acc-trigger').forEach(function(t){
+      t.setAttribute('aria-expanded','false');
+      t.nextElementSibling.style.maxHeight='0px';
+    });
+    if(!expanded){
+      trigger.setAttribute('aria-expanded','true');
+      panel.style.maxHeight=panel.scrollHeight+'px';
+    }
+  });
+
+  document.getElementById('submitBtn').addEventListener('click',function(){
+    showToast('投稿通道已开启，请发送内容至 hello@heimazy.com');
+  });
+
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=window.location.href;
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');showToast('链接已复制，欢迎分享黑马资源网');}
+      catch(e){showToast('复制失败，请手动收藏本站');}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，欢迎分享黑马资源网');
+      }).catch(fallback);
+    }else{fallback();}
+  });
+
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}
+    else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
